@@ -1,5 +1,5 @@
 from sklearn.feature_extraction.text import TfidfVectorizer
-from .scoring import occ
+from jobsat_tool.scoring import occ
 
 _vec = TfidfVectorizer(ngram_range=(1, 2), stop_words="english").fit(occ["title"])
 _M = _vec.transform(occ["title"])

@@ -1,6 +1,6 @@
 from pathlib import Path
 import joblib, numpy as np, pandas as pd
-from .features import PERSON, JOB, DIM_MAP, DIMS
+from jobsat_tool.features import PERSON, JOB, DIM_MAP, DIMS
 
 ART = Path(__file__).resolve().parent.parent / "artifacts"
 model = joblib.load(ART / "model.joblib")

@@ -1,8 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, field_validator
-from swytch import scoring, matching
-from swytch.features import PERSON
+from jobsat_tool import scoring, matching
+from jobsat_tool.features import PERSON
 
 app = FastAPI(title="Swytch fit API")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])  # tighten in prod

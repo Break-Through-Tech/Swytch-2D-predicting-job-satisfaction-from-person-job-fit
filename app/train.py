@@ -1,5 +1,5 @@
 import joblib, pandas as pd
-from swytch.features import FAC, JOB, make_product_pipe
+from jobsat_tool.features import FAC, JOB, make_product_pipe
 
 df = pd.read_csv("data/nscg2023_onet30_2_subset_1.csv", low_memory=False)
 for c in FAC:

@@ -1,0 +1,124 @@
+ONET_PROFILE_ID,title,onet_title,n,ONET_WV_achievement,ONET_WV_working_conditions,ONET_WV_recognition,ONET_WV_relationships,ONET_WV_support,ONET_WV_independence
+NSCG_110510,Computer and information research scientists,Computer and Information Research Scientists,407,5.67,5.67,5.33,3.67,4.67,5.33
+NSCG_110520,Computer network architects,Computer Network Architects,133,6.0,5.33,4.33,2.67,4.33,5.33
+NSCG_110540,Computer support specialists,Group mean: Computer support specialists,599,5.165,4.92,4.165,4.165,5.0,4.5
+NSCG_110550,Computer system analysts,Computer Systems Analysts,938,5.0,5.17,5.0,3.67,4.33,5.0
+NSCG_110560,Database administrators,Database Administrators,312,4.67,5.0,4.33,3.67,5.0,3.33
+NSCG_110570,Information security analysts,Information Security Analysts,361,4.67,5.67,4.33,4.33,5.33,5.33
+NSCG_110580,Network and computer systems administrators,Network and Computer Systems Administrators,415,4.67,5.5,4.67,4.0,5.33,4.33
+NSCG_110600,Web developers,Web Developers,325,5.0,5.33,5.0,4.0,4.33,5.67
+NSCG_110610,Other computer and information science occupations,Group mean: Other computer and information science occupations,1162,5.5,5.165,4.5,3.5,4.335,5.165
+NSCG_121720,Mathematicians,Mathematicians,46,6.0,5.33,5.67,2.0,2.33,5.33
+NSCG_121730,Operations research analysts,Operations Research Analysts,371,6.0,5.17,5.0,2.0,3.33,5.67
+NSCG_121740,Statisticians,Statisticians,322,5.33,4.67,5.0,4.67,3.0,5.67
+NSCG_182760,Postsecondary teachers - Computer sciences,"Computer Science Teachers, Postsecondary",154,5.33,5.17,5.0,4.67,3.33,5.33
+NSCG_182860,Postsecondary teachers - Mathematical sciences,"Mathematical Science Teachers, Postsecondary",322,6.0,4.83,5.33,4.67,2.67,5.67
+NSCG_210210,Agricultural and food scientists,Group mean: Agricultural and food scientists,331,5.4433333333333325,4.666666666666667,5.11,3.8866666666666663,3.7766666666666664,5.11
+NSCG_220220,Biochemists and biophysicists,Biochemists and Biophysicists,591,5.67,5.67,6.0,3.67,3.67,5.0
+NSCG_220230,"Biological scientists (e.g., botanists, ecologists, zoologists)","Group mean: Biological scientists (e.g., botanists, ecologists, zoologists)",913,5.165,4.75,5.165,3.665,3.5,4.335
+NSCG_220250,Medical scientists (excluding practitioners),Group mean: Medical scientists (excluding practitioners),680,5.67,5.0,5.5,4.665,3.83,5.5
+NSCG_230240,Conservation scientists and foresters,Group mean: Conservation scientists and foresters,226,4.5,4.75,4.0,4.835,3.5,5.335
+NSCG_282710,Postsecondary teachers - Agriculture,"Agricultural Sciences Teachers, Postsecondary",52,5.67,6.0,5.67,5.0,3.67,5.67
+NSCG_282730,Postsecondary teachers - Biological sciences,"Biological Science Teachers, Postsecondary",360,5.67,5.83,5.67,5.0,3.67,5.67
+NSCG_282970,"Postsecondary teachers - Other life and physical sciences (e.g., conservation, etc.)","Forestry and Conservation Science Teachers, Postsecondary",45,5.33,5.5,5.0,4.0,3.33,5.33
+NSCG_311930,"Chemists, except biochemists",Chemists,962,5.67,5.17,5.0,3.0,4.67,5.33
+NSCG_321920,Atmospheric and space scientists,Atmospheric and Space Scientists,119,5.33,5.0,4.67,5.0,3.0,5.0
+NSCG_321940,Environmental scientists and specialists,"Environmental Scientists and Specialists, Including Health",319,5.0,4.67,5.0,4.0,3.67,5.0
+NSCG_321950,"Geoscientists, including hydrologists and oceanographers","Group mean: Geoscientists, including hydrologists and oceanographers",219,5.33,5.25,4.665,2.83,2.665,5.0
+NSCG_331960,"Physicists, except biophysicists",Physicists,240,6.0,6.17,6.33,2.67,3.67,6.0
+NSCG_341980,"Other physical scientists, including astronomersa","Group mean: Other physical scientists, including astronomersa",236,5.835,5.335,5.5,3.0,3.165,5.5
+NSCG_382750,Postsecondary teachers - Chemistry,"Chemistry Teachers, Postsecondary",162,6.0,5.83,5.33,4.67,3.33,5.67
+NSCG_382770,"Postsecondary teachers - Atmospheric, earth, environmental, marine, and space sciences","Group mean: Postsecondary teachers - Atmospheric, earth, environmental, marine, and space sciences",74,6.0,5.25,5.33,4.0,2.67,5.5
+NSCG_382890,Postsecondary teachers - Physics,"Physics Teachers, Postsecondary",107,5.67,5.67,5.67,4.67,3.67,5.33
+NSCG_412320,Economists,Economists,352,5.0,5.67,5.0,2.33,3.33,5.33
+NSCG_422350,Political scientists,Political Scientists,90,5.67,5.67,5.33,3.33,2.33,5.0
+NSCG_432360,"Psychologists - research and applied (e.g., industrial-organizational, experimental)b","Group mean: Psychologists - research and applied (e.g., industrial-organizational, experimental)b",468,5.67,6.17,4.67,6.0,5.0,5.67
+NSCG_442310,Anthropologists and archeologists,Anthropologists and Archeologists,122,5.83,5.17,5.17,4.67,3.0,5.5
+NSCG_442370,Sociologists,Sociologists,66,5.67,5.17,5.33,3.33,2.67,5.67
+NSCG_452380,Other social scientists,Group mean: Other social scientists,603,5.113333333333332,4.723333333333334,4.556666666666667,4.333333333333333,3.556666666666666,5.22
+NSCG_482780,Postsecondary teachers - Economics,"Economics Teachers, Postsecondary",107,6.0,5.17,5.33,4.0,2.67,5.67
+NSCG_482900,Postsecondary teachers - Political science,"Political Science Teachers, Postsecondary",68,5.67,6.0,5.67,5.0,3.67,5.67
+NSCG_482910,Postsecondary teachers - Psychology,"Psychology Teachers, Postsecondary",150,5.67,5.33,5.33,5.33,3.67,5.33
+NSCG_482930,Postsecondary teachers - Sociology,"Sociology Teachers, Postsecondary",62,5.67,5.17,5.33,5.33,2.67,5.67
+NSCG_482980,Postsecondary teachers - Other social sciences,Group mean: Postsecondary teachers - Other social sciences,245,5.7766666666666655,5.503333333333333,5.33,5.0,2.89,5.890000000000001
+NSCG_510820,"Aeronautical, aerospace, and astronautical engineers",Aerospace Engineers,679,5.0,5.5,5.33,4.33,5.0,5.33
+NSCG_520850,Chemical engineers,Chemical Engineers,579,5.33,5.33,5.67,4.0,4.0,5.33
+NSCG_530860,"Civil engineers, including architectural and sanitary",Civil Engineers,1429,5.33,5.5,5.33,4.0,4.67,6.0
+NSCG_540870,"Computer engineers, hardware",Computer Hardware Engineers,436,5.33,6.0,5.0,4.0,5.0,5.0
+NSCG_540890,Electrical and electronics engineers,Group mean: Electrical and electronics engineers,1916,5.5,5.585,5.5,3.83,4.5,5.33
+NSCG_550910,"Industrial engineers, including health and safety","Group mean: Industrial engineers, including health and safety",336,5.165,5.33,5.17,4.17,5.165,5.335
+NSCG_560940,Mechanical engineers,Mechanical Engineers,2106,5.33,5.17,5.67,4.67,4.67,5.33
+NSCG_570840,Bioengineers and biomedical engineers,Bioengineers and Biomedical Engineers,278,5.33,5.33,5.0,5.0,5.0,6.0
+NSCG_570900,Environmental engineers,Environmental Engineers,249,5.67,5.67,5.67,4.33,4.33,5.0
+NSCG_570920,Marine engineers and naval architects,Marine Engineers and Naval Architects,38,5.5,5.17,5.5,4.33,4.83,5.67
+NSCG_570930,Materials engineers,Materials Engineers,246,5.0,5.33,4.67,3.0,5.67,5.33
+NSCG_570950,"Mining and geological engineers, including mining safety engineers","Mining and Geological Engineers, Including Mining Safety Engineers",33,5.0,5.83,5.0,3.67,5.67,5.33
+NSCG_570960,Nuclear engineers,Nuclear Engineers,94,5.67,5.17,5.67,2.33,5.33,5.0
+NSCG_570970,Petroleum engineers,Petroleum Engineers,72,5.33,5.67,5.33,3.67,5.0,5.67
+NSCG_570980,Sales engineers,Sales Engineers,223,5.67,5.33,4.67,5.33,4.33,4.67
+NSCG_570990,"Other engineers, including agriculturalc","Group mean: Other engineers, including agriculturalc",806,5.33,5.67,4.67,3.33,3.67,5.67
+NSCG_582800,Postsecondary teachers - Engineering,"Engineering Teachers, Postsecondary",294,5.67,5.17,5.67,4.33,2.33,5.67
+NSCG_611110,"Diagnosing/treating practitioners (e.g., dentists, optometrists, physicians, psychiatrists, podiatrists, surgeons, veterinarians) ","Group mean: Diagnosing/treating practitioners (e.g., dentists, optometrists, physicians, psychiatrists, podiatrists, surgeons, veterinarians) ",1564,6.031904761904761,5.642857142857143,5.7457142857142856,5.8566666666666665,4.699047619047619,5.99952380952381
+NSCG_611120,"Registered nurses, pharmacists, dieticians, therapists, physician assistants, nurse practitioners","Group mean: Registered nurses, pharmacists, dieticians, therapists, physician assistants, nurse practitioners",4048,5.286428571428572,4.917142857142856,4.762857142857143,6.262142857142857,4.8807142857142845,5.0721428571428575
+NSCG_611130,"Health technologists and technicians (e.g., dental hygienists, health record technologists/technicians, licensed practical nurses, medical or laboratory technicians, radiological technicians)","Group mean: Health technologists and technicians (e.g., dental hygienists, health record technologists/technicians, licensed practical nurses, medical or laboratory technicians, radiological technicians)",999,4.213333333333334,4.160555555555556,3.583333333333333,5.462777777777776,5.212777777777776,4.278888888888889
+NSCG_611140,Other health occupations,Group mean: Other health occupations,1754,3.9245454545454552,3.705,3.121363636363637,5.409545454545455,4.758181818181819,3.652272727272728
+NSCG_611150,"Psychologists - Health services (e.g., clinical, counseling, school psychologists)b","Group mean: Psychologists - Health services (e.g., clinical, counseling, school psychologists)b",546,5.58,5.29,5.33,6.915,3.42,5.835
+NSCG_612870,Postsecondary teachers - Health,Group mean: Postsecondary teachers - Health,369,5.17,5.835,5.17,5.5,3.665,5.5
+NSCG_621420,Computer and information systems managers,Computer and Information Systems Managers,727,5.33,6.5,5.33,4.33,5.67,5.0
+NSCG_621430,Engineering managers,Architectural and Engineering Managers,1250,6.0,6.0,5.33,4.0,5.0,6.0
+NSCG_621440,Medical and health services managers,Medical and Health Services Managers,743,5.0,6.0,4.67,6.0,5.67,6.0
+NSCG_621450,Natural sciences managers,Natural Sciences Managers,396,5.33,5.83,5.0,3.33,5.33,6.0
+NSCG_632530,"Teachers: Secondary - computer, math, or sciences","Secondary School Teachers, Except Special and Career/Technical Education",1397,5.67,5.33,4.0,7.0,4.67,5.0
+NSCG_632540,Teachers: Secondary - social sciences,"Secondary School Teachers, Except Special and Career/Technical Education",363,5.67,5.33,4.0,7.0,4.67,5.0
+NSCG_640260,Technologists and technicians in the biological/life sciences,Group mean: Technologists and technicians in the biological/life sciences,663,3.915,3.705,2.9175,4.3325,4.8325,3.9175
+NSCG_640530,"Computer programmers (business, scientific, process control)",Computer Programmers,700,5.67,5.5,4.33,2.33,5.0,5.0
+NSCG_641000,"Electrical, electronic, industrial, and mechanical technicians","Group mean: Electrical, electronic, industrial, and mechanical technicians",1183,4.085,4.26,3.73,4.3525,5.1850000000000005,3.9975
+NSCG_641010,"Drafting occupations, including computer drafting","Group mean: Drafting occupations, including computer drafting",182,4.053333333333334,4.1933333333333325,3.6666666666666665,3.8866666666666663,4.723333333333334,3.8333333333333335
+NSCG_641020,Surveying and mapping technicians,Surveying and Mapping Technicians,66,3.5,3.58,3.0,3.67,4.67,4.17
+NSCG_641030,Other engineering technologists and technicians,Group mean: Other engineering technologists and technicians,1050,4.553333333333334,4.78,3.7766666666666664,3.7766666666666664,5.666666666666667,4.4433333333333325
+NSCG_641040,"Surveyors, cartographers, photogrammetrists","Group mean: Surveyors, cartographers, photogrammetrists",85,4.5,4.335,3.67,4.33,4.0,4.835
+NSCG_641970,Technologists and technicians in the physical sciences,Group mean: Technologists and technicians in the physical sciences,117,3.866,3.766,3.5340000000000003,3.9,5.366,3.636
+NSCG_650810,"Architects, except naval","Group mean: Architects, except naval",436,5.335,5.335,5.17,3.5,3.665,5.835
+NSCG_651710,Actuaries,Actuaries,176,4.67,5.0,4.33,3.67,4.33,4.67
+NSCG_711410,"Top-executives (e.g., chief executives, general and operations managers, legislators)","Group mean: Top-executives (e.g., chief executives, general and operations managers, legislators)",3673,5.663333333333334,5.553333333333334,5.890000000000001,5.666666666666667,4.666666666666667,6.0
+NSCG_711460,Education and childcare administrators,Group mean: Education and childcare administrators,390,5.78,5.5,5.223333333333334,6.333333333333333,3.8866666666666663,6.11
+NSCG_711470,Other mid-level managers,Group mean: Other mid-level managers,2184,5.030476190476192,5.238571428571428,4.777142857142858,5.38,4.53952380952381,5.561904761904763
+NSCG_721510,"Financial specialists (e.g., accountants, auditors)","Group mean: Financial specialists (e.g., accountants, auditors)",2038,4.423636363636362,4.279090909090908,4.121818181818182,4.6827272727272735,4.289090909090909,4.771818181818182
+NSCG_721520,"Personnel, training, and labor relations specialists","Group mean: Personnel, training, and labor relations specialists",769,5.1675,4.665,4.5025,5.75,5.0,4.5825
+NSCG_721530,"Other management related occupations (e.g., buyers and purchasing agents, claims adjusters, compliance officers, logisticians, management analysts, marketing specialists) ","Group mean: Other management related occupations (e.g., buyers and purchasing agents, claims adjusters, compliance officers, logisticians, management analysts, marketing specialists) ",3381,4.607142857142857,4.505,4.155,4.91642857142857,4.036428571428571,5.0
+NSCG_732510,Teachers: Preschool and kindergarten ,Group mean: Teachers: Preschool and kindergarten ,228,5.0,4.335,3.665,6.5,3.67,4.665
+NSCG_732520,Teachers: Elementary and middle school ,Group mean: Teachers: Elementary and middle school ,1086,5.333333333333333,4.78,4.22,6.22,4.22,5.33
+NSCG_732550,Teachers: Secondary - other subjects,Group mean: Teachers: Secondary - other subjects,650,5.5,5.08,4.165,6.5,4.5,5.165
+NSCG_732560,Teachers: Special education - primary and secondary school,Group mean: Teachers: Special education - primary and secondary school,418,5.335,5.165,4.0,6.665,4.0,5.0
+NSCG_742720,"Postsecondary teachers - Art, drama, and music","Art, Drama, and Music Teachers, Postsecondary",131,5.67,5.83,4.67,6.0,4.67,6.0
+NSCG_742740,Postsecondary teachers - Business,"Business Teachers, Postsecondary",207,5.67,5.0,5.33,5.33,2.67,5.67
+NSCG_742790,Postsecondary teachers - Education,"Education Teachers, Postsecondary",180,5.67,5.67,5.0,6.0,3.33,6.0
+NSCG_742810,Postsecondary teachers - English language and literature,"English Language and Literature Teachers, Postsecondary",135,6.0,6.0,5.0,6.33,3.33,5.67
+NSCG_742820,Postsecondary teachers - Foreign language and literature,"Foreign Language and Literature Teachers, Postsecondary",137,5.0,4.83,4.67,6.0,2.67,6.0
+NSCG_742830,Postsecondary teachers - History,"History Teachers, Postsecondary",80,5.67,5.5,5.33,4.67,3.33,5.67
+NSCG_742880,Postsecondary teachers - Recreation and fitness studies,"Recreation and Fitness Studies Teachers, Postsecondary",12,5.67,4.83,5.0,6.0,2.67,5.67
+NSCG_742990,Postsecondary teachers - Other postsecondary fields,Group mean: Postsecondary teachers - Other postsecondary fields,357,5.705555555555556,5.184444444444444,5.11,5.296666666666666,3.0377777777777775,5.631111111111111
+NSCG_750400,Clergy and other religious workers,Group mean: Clergy and other religious workers,298,6.17,5.0,4.5,6.665,3.5,5.83
+NSCG_750700,"Counselors (e.g., educational, vocational, mental health, and substance abuse)","Group mean: Counselors (e.g., educational, vocational, mental health, and substance abuse)",1190,5.465999999999999,4.566,4.668,6.6,3.6019999999999994,5.0
+NSCG_752400,Social workers,Group mean: Social workers,446,5.890000000000001,4.886666666666667,4.0,6.446666666666665,4.67,5.4433333333333325
+NSCG_752410,"Miscellaneous community and social service specialists (e.g., probation officers and correctional treatment specialists)","Group mean: Miscellaneous community and social service specialists (e.g., probation officers and correctional treatment specialists)",659,4.6675,4.335,3.8325,6.3325,4.415,4.75
+NSCG_762000,"Sales representatives: services (e.g., insurance, securities, real estate, and business services)","Group mean: Sales representatives: services (e.g., insurance, securities, real estate, and business services)",1147,4.75,4.416666666666667,4.125,5.18,3.96,4.9
+NSCG_762010,"Sales representatives: wholesale and manufacturing (e.g., industrial machinery/equipment/supplies)","Group mean: Sales representatives: wholesale and manufacturing (e.g., industrial machinery/equipment/supplies)",506,4.67,4.67,3.835,4.665,3.67,4.835
+NSCG_762020,"Retail sales workers (e.g., furnishings, clothing, motor vehicles, cosmetics)","Group mean: Retail sales workers (e.g., furnishings, clothing, motor vehicles, cosmetics)",594,2.7783333333333338,2.6950000000000003,2.5016666666666665,4.555,3.8883333333333328,3.28
+NSCG_762030,Miscellaneous sales and related workers,Group mean: Miscellaneous sales and related workers,851,3.134,3.0,3.066,4.868,3.002,3.3340000000000005
+NSCG_770100,"Writers, editors, public relations specialists, artists, entertainers, broadcasters, and historiansd","Group mean: Writers, editors, public relations specialists, artists, entertainers, broadcasters, and historiansd",1206,5.166857142857143,4.281428571428571,4.276857142857142,4.50942857142857,3.372,4.962285714285716
+NSCG_780310,"Bookkeeping, accounting, and auditing clerks","Bookkeeping, Accounting, and Auditing Clerks",378,3.67,3.67,3.0,4.67,5.0,3.67
+NSCG_780320,"Secretaries and administrative assistants, and receptionists","Group mean: Secretaries and administrative assistants, and receptionists",574,3.266,3.432,2.8,5.2,4.666,3.0
+NSCG_780330,Other office and administrative support workers,Group mean: Other office and administrative support workers,1955,2.9313636363636366,3.163181818181819,2.685227272727273,4.595454545454546,4.343409090909091,3.4572727272727266
+NSCG_781100,"Farming, fishing, and forestry occupations","Group mean: Farming, fishing, and forestry occupations",593,2.8891666666666667,3.0216666666666665,2.2641666666666667,3.0683333333333334,4.270833333333333,3.7225
+NSCG_781200,"Lawyers, judges, and related workers","Group mean: Lawyers, judges, and related workers",1192,5.666,5.331999999999999,5.4,5.0680000000000005,4.13,5.332
+NSCG_781250,"Legal support workers (e.g., paralegals, legal assistants)","Group mean: Legal support workers (e.g., paralegals, legal assistants)",287,4.0,4.165,3.17,4.335,4.665,3.5
+NSCG_781300,"Librarians, archivists, and curators","Group mean: Librarians, archivists, and curators",235,4.536,4.516,3.8,4.831999999999999,3.9,4.8340000000000005
+NSCG_782210,"Food preparation and service occupations (e.g., cooks, waitresses, bartenders)","Group mean: Food preparation and service occupations (e.g., cooks, waitresses, bartenders)",346,2.5340000000000003,2.4613333333333336,2.3793333333333337,4.6113333333333335,3.600666666666667,3.1659999999999995
+NSCG_782220,"Protective services occupations (e.g., firefighters, police, guards, wardens, park rangers)","Group mean: Protective services occupations (e.g., firefighters, police, guards, wardens, park rangers)",419,4.325,3.975,3.832,4.6415,4.983,4.8085
+NSCG_782230,"Other service occupations, except health (e.g., personal care service occupations, building and grounds cleaning and maintenance occupations, etc.)","Group mean: Other service occupations, except health (e.g., personal care service occupations, building and grounds cleaning and maintenance occupations, etc.)",739,3.0516666666666667,3.053611111111111,2.5325,5.018333333333334,3.795555555555555,3.8561111111111113
+NSCG_783000,"Other teachers and instructors (e.g., private tutors, dance or flying instructors, martial arts instructors)","Group mean: Other teachers and instructors (e.g., private tutors, dance or flying instructors, martial arts instructors)",661,5.238571428571428,4.3585714285714285,4.427142857142857,5.667142857142856,4.0,5.6657142857142855
+NSCG_784010,Construction and extraction occupations,Group mean: Construction and extraction occupations,229,2.6696491228070176,3.2057894736842103,2.3415789473684208,3.771929824561404,4.7015789473684215,3.380175438596491
+NSCG_784020,"Installation, maintenance, and repair occupations","Group mean: Installation, maintenance, and repair occupations",206,3.3224489795918366,3.6651020408163264,2.7142857142857144,3.7510204081632654,4.757959183673469,4.204285714285714
+NSCG_784030,"Production occupations (e.g., assemblers, bakers, metal workers, tailors, woodworkers)","Group mean: Production occupations (e.g., assemblers, bakers, metal workers, tailors, woodworkers)",383,2.6379,2.9100000000000006,2.3100000000000005,3.5482,4.8001,3.1235000000000004
+NSCG_784050,Transportation and material moving occupations,Group mean: Transportation and material moving occupations,402,2.9160465116279077,3.4062790697674425,2.7295348837209303,4.236279069767441,5.030465116279069,3.87093023255814
