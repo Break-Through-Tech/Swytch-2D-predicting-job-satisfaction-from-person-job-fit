@@ -1,0 +1,4 @@
+step,from,to,delta_auc,ci_low,ci_high,excludes_0
++ B work conditions,6,10,0.0278,0.0228,0.0333,True
++ C personal values,10,19,0.0272,0.0224,0.0318,True
++ D O*NET values,19,25,-0.0038,-0.0064,-0.0013,True

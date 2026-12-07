@@ -1,0 +1,25 @@
+feature,group,spearman_r
+Salary,Work conditions,0.109
+Job related to degree,Background,0.1072
+Age,Background,0.079
+O*NET occupation: recognition,O*NET occupation values,0.0761
+O*NET occupation: working conditions,O*NET occupation values,0.0721
+O*NET occupation: independence,O*NET occupation values,0.0715
+Values responsibility,Personal values,0.0676
+Values independence,Personal values,0.0577
+O*NET occupation: achievement,O*NET occupation values,0.0573
+Values intellectual challenge,Personal values,0.0535
+Values contributing to society,Personal values,0.0476
+Supervises others,Background,0.0434
+Values job security,Personal values,0.0349
+Values location,Personal values,0.0326
+Values advancement,Personal values,-0.0274
+Degree level,Background,0.027
+Female,Background,-0.0211
+Values salary,Personal values,-0.0193
+O*NET occupation: support,O*NET occupation values,0.0168
+Hours worked per week,Work conditions,-0.0109
+Employer size,Work conditions,0.0057
+Works in business/industry,Work conditions,-0.0047
+Values benefits,Personal values,-0.0047
+O*NET occupation: relationships,O*NET occupation values,0.0006
