@@ -11,7 +11,6 @@ st.set_page_config(page_title="Swytch", layout="wide")
 
 # Dark theme. Base colors come from .streamlit/config.toml. This CSS styles the hero, cards, dividers and fit tags.
 # Palette: Jade #3A8A6D, Lapis #1A4BB1, Saffron #C8A027, Stone #6A655F, Vermillion #C13420, Cloud #F4F0E5.
-# On a dark background, small text uses lighter tints of the palette so it stays readable.
 st.markdown(
     """
     <style>
@@ -66,12 +65,40 @@ st.markdown(
     .note { color: #B8B2A7; font-size: .92rem; }
     .summary { font-size: 1.05rem; margin-top: .6rem; color: #F4F0E5; }
 
-    /* closing banner */
+    /* five-segment bars: 3 filled is typical, more is above, fewer is below */
+    .seg-card { margin: .8rem 0 .2rem; }
+    .seg-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .22rem 0;
+               color: #F4F0E5; font-size: .95rem; }
+    .seg-bar { display: inline-flex; gap: .25rem; }
+    .seg { display: inline-block; width: 1.5rem; height: .55rem; border-radius: 3px; background: #2B3731; }
+    .seg.on { background: #3A8A6D; }
+
+    /* "what you rated most important" and tier headers */
+    .rated-row { padding: .3rem 0; color: #F4F0E5; }
+    .rated-row b { color: #F4F0E5; }
+    .rated-row span { color: #B8B2A7; }
+    .tier-head { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin-top: 1.6rem; }
+    .tier-count { color: #B8B2A7; font-size: .95rem; }
+    .tier-blurb { color: #B8B2A7; font-size: .95rem; margin: .3rem 0 .8rem; }
+
+    /* model insights table */
+    table.metrics { width: 100%; border-collapse: collapse; }
+    table.metrics th { text-align: left; color: #B8B2A7; font-weight: 600; font-size: .9rem; padding: .6rem .8rem; }
+    table.metrics td { border-top: 1px solid #26302B; padding: .9rem .8rem; vertical-align: top; }
+    table.metrics .metric-name { font-weight: 700; color: #F4F0E5; }
+    table.metrics .metric-desc { color: #B8B2A7; font-size: .88rem; margin-top: .2rem; }
+    table.metrics .val { font-weight: 700; font-size: 1.1rem; color: #F4F0E5; }
+    table.metrics .ci { color: #B8B2A7; font-size: .82rem; }
+    table.metrics .rec { background: rgba(58, 138, 109, .12); }
+    .pill { background: #123A2D; color: #8FD3B8; border-radius: 999px; padding: .1rem .6rem; font-size: .75rem;
+            font-weight: 700; margin-left: .4rem; }
+
+    /* closing banner: every line is centered */
     .banner { background: #101A16; border: 1px solid #C8A027; border-radius: 16px; padding: 1.8rem 1.5rem;
               text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); margin-bottom: 1rem; }
-    .banner h3 { font-size: 1.7rem; color: #F4F0E5; margin: 0 0 .5rem; }
-    .banner .gold { color: #E3C25B; font-weight: 700; font-size: 1.05rem; margin: 0 0 .6rem; }
-    .banner p { color: #B8B2A7; max-width: 40rem; margin: 0 auto; }
+    .banner h3 { font-size: 1.7rem; color: #F4F0E5; margin: 0 0 .5rem; text-align: center; }
+    .banner p { color: #B8B2A7; max-width: 40rem; margin: 0 auto .6rem; text-align: center; }
+    .banner p.gold { color: #E3C25B; font-weight: 700; font-size: 1.05rem; }
     </style>
     """,
     unsafe_allow_html=True,
@@ -102,6 +129,49 @@ PILLARS = [
     ("Growth and challenge", ["IMP_ADV", "IMP_CHAL", "IMP_RESP"], "#1A4BB1", "#F4F0E5"),
     ("Freedom and purpose", ["IMP_IND", "IMP_LOC", "IMP_SOC"], "#C8A027", "#0D1210"),
 ]
+# Which O*NET work value each priority is tied to. The first three come from the team app's results page;
+# the rest are my best guesses from the O*NET definitions, so check them. Location has no O*NET work value.
+VALUE_TO_WORK_VALUE = {
+    "IMP_ADV": "Recognition",
+    "IMP_CHAL": "Achievement",
+    "IMP_SAL": "Working Conditions",
+    "IMP_BEN": "Working Conditions",
+    "IMP_SEC": "Working Conditions",
+    "IMP_IND": "Independence",
+    "IMP_RESP": "Recognition",
+    "IMP_SOC": "Relationships",
+}
+WORK_VALUE_INFO = {
+    "Achievement": "using your abilities and feeling accomplished",
+    "Recognition": "advancement and potential for leadership",
+    "Working Conditions": "pay, job security and good conditions",
+    "Independence": "working on your own and making decisions",
+    "Relationships": "serving others and a friendly workplace",
+}
+TIERS = [
+    ("strong", "Strong fit", "Occupations the model scores highest for what you value."),
+    ("moderate", "Moderate fit", "Occupations that match some of what you value."),
+    ("weaker", "Weaker fit", "Occupations that match less of what you value."),
+]
+PAGE_SIZE = 3
+
+# Numbers copied from the Model Insights page of the team app (photo of the screen), so check them against
+# your results. Each row: metric, what it means, then (value, 95% interval) for A0, A1 and A2.
+METRICS = [
+    ("ROC-AUC", "How often the model ranks a very satisfied person above a less satisfied one "
+                "(0.50 is a coin flip, 1.00 is perfect).",
+     [("0.652", "0.648–0.656"), ("0.652", "0.648–0.656"), ("0.693", "0.689–0.696")]),
+    ("PR-AUC", "How well the model finds very satisfied people without too many false alarms.",
+     [("0.590", "0.586–0.595"), ("0.590", "0.586–0.595"), ("0.634", "0.629–0.638")]),
+    ("Balanced accuracy", "Accuracy that counts both groups equally, so the larger group cannot inflate the score.",
+     [("0.566", "0.564–0.569"), ("0.567", "0.564–0.569"), ("0.611", "0.609–0.614")]),
+    ("Brier score (lower is better)", "The average size of the probability errors, with confident misses "
+                                      "costing the most. 0 is perfect.",
+     [("0.232", "0.231–0.233"), ("0.232", "0.231–0.233"), ("0.222", "0.221–0.223")]),
+    ("Precision (very satisfied)", "Of the people the model predicted would be very satisfied, how often it was right.",
+     [("0.479", "0.478–0.481"), ("0.480", "0.478–0.481"), ("0.516", "0.513–0.518")]),
+]
+
 CSV_COLUMNS = ["title", "company", "location", "description", "url"]
 CSV_TEMPLATE = ",".join(CSV_COLUMNS) + "\n"
 TAG_CLASS = {"Strong fit": "tag-strong", "Moderate fit": "tag-moderate"}
@@ -160,6 +230,37 @@ def use_example(name: str) -> None:
     st.session_state["job_title"] = name
 
 
+def change_page(page_key: str, delta: int, page_count: int) -> None:
+    st.session_state[page_key] = max(0, min(page_count - 1, st.session_state.get(page_key, 0) + delta))
+
+
+def top_priorities(values: dict[str, int], n: int = 3) -> list[str]:
+    """The n priorities rated highest. Empty until the person has touched the ratings."""
+    if not st.session_state.get("priorities_set"):
+        return []
+    return sorted(PERSON, key=lambda key: -values[key])[:n]
+
+
+def segments_filled(score: float) -> int:
+    """Turn a relative score (0 is average) into 1-5 filled segments: 3 is typical, more is above."""
+    return max(1, min(5, round(score) + 3))
+
+
+def segment_bars(breakdown: list[dict], wanted: list[str]) -> str:
+    """Five-segment bars for the dimensions tied to what the person rated most important (or all of them)."""
+    wanted_names = {name.lower() for name in wanted}
+    rows = [row for row in breakdown if str(row["dimension"]).lower() in wanted_names] or breakdown
+    parts = []
+    for row in rows:
+        filled = segments_filled(row["job"])
+        segments = "".join(f'<i class="seg{" on" if n < filled else ""}"></i>' for n in range(5))
+        parts.append(
+            f'<div class="seg-row"><span>{html.escape(str(row["dimension"]))}</span>'
+            f'<span class="seg-bar">{segments}</span></div>'
+        )
+    return '<div class="seg-card">' + "".join(parts) + "</div>"
+
+
 def compare_uploaded_csv(csv_bytes: bytes, values: dict[str, int]) -> tuple[dict, list[dict]]:
     with tempfile.NamedTemporaryFile(suffix=".csv", delete=False) as upload_file:
         upload_file.write(csv_bytes)
@@ -204,6 +305,77 @@ def show_model_explanation() -> None:
         )
 
 
+def show_rated_most_important(values: dict[str, int]) -> None:
+    top_keys = top_priorities(values)
+    if not top_keys:
+        return
+    with st.container(border=True):
+        st.markdown("**What you rated most important**")
+        st.caption(
+            "Each match has a bar for the O*NET work value tied to these. Five segments in total: "
+            "3 is typical, more is above, fewer is below."
+        )
+        for key in top_keys:
+            work_value = VALUE_TO_WORK_VALUE.get(key)
+            if work_value:
+                st.markdown(
+                    f'<div class="rated-row"><b>{VALUE_LABELS[key]}</b> '
+                    f'<span>→ {work_value} ({WORK_VALUE_INFO[work_value]})</span></div>',
+                    unsafe_allow_html=True,
+                )
+            else:
+                st.markdown(f'<div class="rated-row"><b>{VALUE_LABELS[key]}</b></div>', unsafe_allow_html=True)
+
+
+def show_tier(tier_key: str, label: str, blurb: str, items: list[dict], wanted: list[str]) -> None:
+    """One group of careers (strong, moderate or weaker), three cards at a time with back and next buttons."""
+    if not items:
+        return
+    page_key = f"page_{tier_key}"
+    page_count = (len(items) + PAGE_SIZE - 1) // PAGE_SIZE
+    page = min(st.session_state.get(page_key, 0), page_count - 1)
+    start = page * PAGE_SIZE
+    shown = items[start:start + PAGE_SIZE]
+
+    head_col, range_col, back_col, next_col = st.columns([6, 2, 1, 1])
+    head_col.markdown(
+        f'<div class="tier-head">{fit_tag(label)}<span class="tier-count">{len(items)} occupations</span></div>'
+        f'<div class="tier-blurb">{blurb}</div>',
+        unsafe_allow_html=True,
+    )
+    range_col.caption(f"{start + 1}–{start + len(shown)} of {len(items)}")
+    back_col.button("‹", key=f"back_{tier_key}", on_click=change_page, args=(page_key, -1, page_count),
+                    disabled=page == 0)
+    next_col.button("›", key=f"next_{tier_key}", on_click=change_page, args=(page_key, 1, page_count),
+                    disabled=page >= page_count - 1)
+
+    card_cols = st.columns(PAGE_SIZE)
+    for card_col, recommendation in zip(card_cols, shown):
+        with card_col.container(border=True):
+            st.markdown(f"**{recommendation['occupation']}**")
+            st.markdown(segment_bars(recommendation["breakdown"], wanted), unsafe_allow_html=True)
+            with st.expander("Why this ranking"):
+                show_breakdown(recommendation["breakdown"], recommendation["why"])
+
+
+def metrics_table() -> str:
+    head = (
+        "<tr><th>Metric</th><th>A0 (Baseline)</th><th>A1</th>"
+        '<th>A2<span class="pill">Recommender</span></th></tr>'
+    )
+    body = []
+    for name, meaning, cells in METRICS:
+        row = (
+            f'<tr><td><div class="metric-name">{html.escape(name)}</div>'
+            f'<div class="metric-desc">{html.escape(meaning)}</div></td>'
+        )
+        for index, (value, interval) in enumerate(cells):
+            css = ' class="rec"' if index == 2 else ""
+            row += f'<td{css}><div class="val">{value}</div><div class="ci">({interval})</div></td>'
+        body.append(row + "</tr>")
+    return f'<table class="metrics">{head}{"".join(body)}</table>'
+
+
 # Header
 st.markdown(
     """
@@ -224,12 +396,12 @@ divider()
 
 # Priorities
 section_heading("Your priorities", "What matters most to you?")
-st.caption("Rate each from 1 (not important) to 4 (very important).")
+st.caption("When thinking about a job, how important is each of these to you? 1 = Not important at all, 4 = Very important.")
 
 if not st.session_state.get("priorities_set"):
     st.info(
         "You're using the default priorities (everything rated 3). "
-        "Adjust the sliders below so the results reflect what you care about."
+        "Choose your ratings below so the results reflect what you care about."
     )
 
 grouped_keys = {key for _, keys, _, _ in PILLARS for key in keys}
@@ -251,11 +423,11 @@ for number, (pillar_col, (pillar_title, pillar_keys, bar_color, number_color)) i
             unsafe_allow_html=True,
         )
         for value_key in shown_keys:
-            st.slider(
+            st.radio(
                 VALUE_LABELS[value_key],
-                min_value=1,
-                max_value=4,
-                value=3,
+                options=[1, 2, 3, 4],
+                index=2,
+                horizontal=True,
                 key=f"value_{value_key}",
                 on_change=mark_priorities_set,
             )
@@ -266,7 +438,9 @@ values = current_values()
 
 divider()
 
-check_tab, compare_tab, browse_tab = st.tabs(["Check a job", "Compare jobs", "Explore careers"])
+check_tab, compare_tab, browse_tab, insights_tab = st.tabs(
+    ["Check a job", "Compare jobs", "Explore careers", "Model insights"]
+)
 
 # Check a job
 with check_tab:
@@ -341,6 +515,7 @@ with check_tab:
             breakdown = scoring.breakdown(values, selected_id)
             why = scoring.explain(breakdown)
             label = scoring.label(values, selected_id)
+            wanted = [VALUE_TO_WORK_VALUE[key] for key in top_priorities(values) if key in VALUE_TO_WORK_VALUE]
 
             with top_area:
                 with st.container(border=True):
@@ -352,6 +527,8 @@ with check_tab:
                     st.markdown(fit_tag(label, big=True), unsafe_allow_html=True)
                     if why:
                         st.markdown(f'<p class="summary">{html.escape(why[0])}</p>', unsafe_allow_html=True)
+                    st.markdown(segment_bars(breakdown, wanted), unsafe_allow_html=True)
+                    st.caption("Five segments: 3 is typical for an occupation, more is above, fewer is below.")
                     if selected_id in similarity and similarity[selected_id] < 0.2:
                         st.warning("This is a loose match. Try another category before relying on the result.")
 
@@ -475,22 +652,52 @@ with compare_tab:
 # Exploration of careers
 with browse_tab:
     section_heading("Explore careers", "Careers that score well for you")
-    st.write("Occupation categories that match your priorities. They update when you move the sliders.")
+    st.write("Occupation categories that match your priorities. They update when you change your ratings.")
     st.caption("These are categories from the model, not live job openings.")
 
-    recommendations = scoring.recommend(values, k=10)
-    for row_start in range(0, len(recommendations), 2):
-        grid_cols = st.columns(2)
-        for grid_col, offset in zip(grid_cols, range(2)):
-            index = row_start + offset
-            if index >= len(recommendations):
-                break
-            recommendation = recommendations[index]
-            with grid_col.container(border=True):
-                st.markdown(f"**{index + 1}. {recommendation['occupation']}**")
-                st.markdown(fit_tag(recommendation["label"]), unsafe_allow_html=True)
-                with st.expander("Why this ranking"):
-                    show_breakdown(recommendation["breakdown"], recommendation["why"])
+    show_rated_most_important(values)
+
+    all_occupation_count = len(matching.all_occupations())
+    recommendations = scoring.recommend(values, k=max(1, all_occupation_count))
+    wanted = [VALUE_TO_WORK_VALUE[key] for key in top_priorities(values) if key in VALUE_TO_WORK_VALUE]
+
+    for tier_key, tier_label, tier_blurb in TIERS:
+        if tier_key == "weaker":
+            tier_items = [r for r in recommendations if r["label"] not in ("Strong fit", "Moderate fit")]
+        else:
+            tier_items = [r for r in recommendations if r["label"] == tier_label]
+        show_tier(tier_key, tier_label, tier_blurb, tier_items, wanted)
+
+# Model insights
+with insights_tab:
+    section_heading("Model insights", "Evaluation & model comparison")
+    st.write(
+        "How our specifications perform on held-out evaluation metrics, along with methodology notes "
+        "and practical limitations."
+    )
+    with st.container(border=True):
+        st.markdown(
+            "**Key takeaway:** Adding personal work-value ratings and person–job fit (A2) consistently "
+            "outperforms baseline background and job features alone (A0 and A1) across ranking, accuracy, "
+            "and calibration metrics."
+        )
+        st.markdown("**How to read these metrics**")
+        st.markdown(
+            "- Values show point estimates with 95% confidence intervals (the likely range of the true score) "
+            "in parentheses below each score.\n"
+            "- Specifications are nested: each one includes everything in the one before it.\n"
+            "    - **A0 (Baseline):** background and job details: education level, demographics, salary, hours and "
+            "weeks worked, benefits, and occupation category.\n"
+            "    - **A1:** A0 plus O*NET job characteristics (occupational Work Values and Job Zone).\n"
+            "    - **A2 (Recommender):** A1 plus personal importance ratings across 9 work values and person–job "
+            "fit terms. This is the specification powering occupation recommendations.\n"
+            "- Higher is better for most metrics, except **Brier score**, where lower values indicate smaller "
+            "probability errors."
+        )
+    with st.container(border=True):
+        st.markdown("**Metrics by specification**")
+        st.caption("Comparison across model specifications with 95% confidence intervals.")
+        st.markdown(metrics_table(), unsafe_allow_html=True)
 
 # Footer
 divider()
