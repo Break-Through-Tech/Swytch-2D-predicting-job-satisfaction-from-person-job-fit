@@ -106,7 +106,7 @@ st.markdown(
 
 try:
     from jobsat_tool import matching, scoring
-    from jobsat_tool.features import PERSON
+    from jobsat_tool.features import DIM_MAP, DIMS, PERSON
     from jobsat_tool.listings import ListingsCsvError, ListingStore, load_csv, match_unmatched, rank_for_user
 except FileNotFoundError as exc:
     st.error(f"The model files are missing. Run `python train.py` first. ({exc})")
@@ -129,29 +129,20 @@ PILLARS = [
     ("Growth and challenge", ["IMP_ADV", "IMP_CHAL", "IMP_RESP"], "#1A4BB1", "#F4F0E5"),
     ("Freedom and purpose", ["IMP_IND", "IMP_LOC", "IMP_SOC"], "#C8A027", "#0D1210"),
 ]
-# Which O*NET work value each priority is tied to. The first three come from the team app's results page;
-# the rest are my best guesses from the O*NET definitions, so check them. Location has no O*NET work value.
-VALUE_TO_WORK_VALUE = {
-    "IMP_ADV": "Recognition",
-    "IMP_CHAL": "Achievement",
-    "IMP_SAL": "Working Conditions",
-    "IMP_BEN": "Working Conditions",
-    "IMP_SEC": "Working Conditions",
-    "IMP_IND": "Independence",
-    "IMP_RESP": "Recognition",
-    "IMP_SOC": "Relationships",
-}
+# Short plain-language meaning of each O*NET work value (the model's dimensions come from DIMS in features.py).
 WORK_VALUE_INFO = {
-    "Achievement": "using your abilities and feeling accomplished",
-    "Recognition": "advancement and potential for leadership",
-    "Working Conditions": "pay, job security and good conditions",
-    "Independence": "working on your own and making decisions",
-    "Relationships": "serving others and a friendly workplace",
+    "achievement": "using your abilities and feeling accomplished",
+    "recognition": "advancement and potential for leadership",
+    "working_conditions": "pay, job security and good conditions",
+    "independence": "working on your own and making decisions",
+    "relationships": "serving others and a friendly workplace",
+    "support": "supportive management and fair treatment",
 }
+# scoring.label() puts the top third of occupations in Strong fit and the middle third in Moderate fit.
 TIERS = [
-    ("strong", "Strong fit", "Occupations the model scores highest for what you value."),
-    ("moderate", "Moderate fit", "Occupations that match some of what you value."),
-    ("weaker", "Weaker fit", "Occupations that match less of what you value."),
+    ("strong", "Strong fit", "The top third of occupations for what you value."),
+    ("moderate", "Moderate fit", "The middle third."),
+    ("weaker", "Weaker fit", "The bottom third."),
 ]
 PAGE_SIZE = 3
 
@@ -241,6 +232,26 @@ def top_priorities(values: dict[str, int], n: int = 3) -> list[str]:
     return sorted(PERSON, key=lambda key: -values[key])[:n]
 
 
+def pretty_dim(dimension: str) -> str:
+    """working_conditions -> Working Conditions"""
+    return str(dimension).replace("_", " ").title()
+
+
+def dims_for_priority(key: str) -> list[str]:
+    """The model dimensions (O*NET work values) a priority feeds into, from DIM_MAP in features.py."""
+    return [dim for dim in DIMS if key in DIM_MAP[dim]]
+
+
+def wanted_dims(values: dict[str, int]) -> list[str]:
+    """Dimensions tied to the person's top priorities. Empty until they have set their ratings."""
+    names: list[str] = []
+    for key in top_priorities(values):
+        for dim in dims_for_priority(key):
+            if dim not in names:
+                names.append(dim)
+    return names
+
+
 def segments_filled(score: float) -> int:
     """Turn a relative score (0 is average) into 1-5 filled segments: 3 is typical, more is above."""
     return max(1, min(5, round(score) + 3))
@@ -248,17 +259,22 @@ def segments_filled(score: float) -> int:
 
 def segment_bars(breakdown: list[dict], wanted: list[str]) -> str:
     """Five-segment bars for the dimensions tied to what the person rated most important (or all of them)."""
-    wanted_names = {name.lower() for name in wanted}
-    rows = [row for row in breakdown if str(row["dimension"]).lower() in wanted_names] or breakdown
+    rows = [row for row in breakdown if row["dimension"] in wanted] or breakdown
     parts = []
     for row in rows:
         filled = segments_filled(row["job"])
         segments = "".join(f'<i class="seg{" on" if n < filled else ""}"></i>' for n in range(5))
         parts.append(
-            f'<div class="seg-row"><span>{html.escape(str(row["dimension"]))}</span>'
+            f'<div class="seg-row"><span>{html.escape(pretty_dim(row["dimension"]))}</span>'
             f'<span class="seg-bar">{segments}</span></div>'
         )
     return '<div class="seg-card">' + "".join(parts) + "</div>"
+
+
+@st.cache_data(show_spinner=False)
+def all_recommendations(values_key: tuple) -> list[dict]:
+    """Every occupation, ranked. Cached because scoring all of them is slow to repeat on each click."""
+    return scoring.recommend(dict(values_key), k=max(1, len(matching.all_occupations())))
 
 
 def compare_uploaded_csv(csv_bytes: bytes, values: dict[str, int]) -> tuple[dict, list[dict]]:
@@ -284,6 +300,7 @@ def compare_uploaded_csv(csv_bytes: bytes, values: dict[str, int]) -> tuple[dict
 def show_breakdown(breakdown: list[dict], why: list[str]) -> None:
     st.markdown("**You vs. this job**")
     chart = pd.DataFrame(breakdown).set_index("dimension")[["you", "job"]]
+    chart.index = [pretty_dim(dimension) for dimension in chart.index]
     chart.columns = ["You", "This occupation"]
     st.bar_chart(chart, color=CHART_COLORS, height=270)
     st.caption(
@@ -316,15 +333,12 @@ def show_rated_most_important(values: dict[str, int]) -> None:
             "3 is typical, more is above, fewer is below."
         )
         for key in top_keys:
-            work_value = VALUE_TO_WORK_VALUE.get(key)
-            if work_value:
-                st.markdown(
-                    f'<div class="rated-row"><b>{VALUE_LABELS[key]}</b> '
-                    f'<span>→ {work_value} ({WORK_VALUE_INFO[work_value]})</span></div>',
-                    unsafe_allow_html=True,
-                )
-            else:
-                st.markdown(f'<div class="rated-row"><b>{VALUE_LABELS[key]}</b></div>', unsafe_allow_html=True)
+            links = []
+            for dim in dims_for_priority(key):
+                meaning = WORK_VALUE_INFO.get(dim)
+                links.append(f"{pretty_dim(dim)} ({meaning})" if meaning else pretty_dim(dim))
+            arrow = f' <span>→ {", ".join(links)}</span>' if links else ""
+            st.markdown(f'<div class="rated-row"><b>{VALUE_LABELS[key]}</b>{arrow}</div>', unsafe_allow_html=True)
 
 
 def show_tier(tier_key: str, label: str, blurb: str, items: list[dict], wanted: list[str]) -> None:
@@ -515,7 +529,7 @@ with check_tab:
             breakdown = scoring.breakdown(values, selected_id)
             why = scoring.explain(breakdown)
             label = scoring.label(values, selected_id)
-            wanted = [VALUE_TO_WORK_VALUE[key] for key in top_priorities(values) if key in VALUE_TO_WORK_VALUE]
+            wanted = wanted_dims(values)
 
             with top_area:
                 with st.container(border=True):
@@ -551,7 +565,6 @@ with compare_tab:
             typed_rows = st.data_editor(
                 pd.DataFrame({column: [""] * 3 for column in CSV_COLUMNS}),
                 num_rows="dynamic",
-                use_container_width=True,
                 key="typed_listings",
             )
         else:
@@ -627,7 +640,6 @@ with compare_tab:
                     ]
                 ),
                 hide_index=True,
-                use_container_width=True,
             )
             st.markdown("**Details for each job**")
             for rank, listing in enumerate(ranked, start=1):
@@ -657,9 +669,8 @@ with browse_tab:
 
     show_rated_most_important(values)
 
-    all_occupation_count = len(matching.all_occupations())
-    recommendations = scoring.recommend(values, k=max(1, all_occupation_count))
-    wanted = [VALUE_TO_WORK_VALUE[key] for key in top_priorities(values) if key in VALUE_TO_WORK_VALUE]
+    recommendations = all_recommendations(tuple(sorted(values.items())))
+    wanted = wanted_dims(values)
 
     for tier_key, tier_label, tier_blurb in TIERS:
         if tier_key == "weaker":
