@@ -271,10 +271,31 @@ def segment_bars(breakdown: list[dict], wanted: list[str]) -> str:
     return '<div class="seg-card">' + "".join(parts) + "</div>"
 
 
-@st.cache_data(show_spinner=False)
+def label_from_percentile(pct: float) -> str:
+    """Same cut-offs as scoring.label (top third strong, middle third moderate)."""
+    return "Strong fit" if pct >= 0.67 else "Moderate fit" if pct >= 0.33 else "Weaker fit"
+
+
+@st.cache_data(show_spinner="Scoring occupations...")
 def all_recommendations(values_key: tuple) -> list[dict]:
-    """Every occupation, ranked. Cached because scoring all of them is slow to repeat on each click."""
-    return scoring.recommend(dict(values_key), k=max(1, len(matching.all_occupations())))
+    """Every occupation, ranked best first. Scores once (scoring.recommend rescores for each label) and is cached."""
+    values = dict(values_key)
+    titles = dict(matching.all_occupations())
+    scores = scoring.score_all(values).sort_values(ascending=False)
+    percentiles = scores.rank(pct=True)
+    ranked = []
+    for profile_id in scores.index:
+        breakdown = scoring.breakdown(values, profile_id)
+        ranked.append(
+            {
+                "profile_id": profile_id,
+                "occupation": titles[profile_id],
+                "label": label_from_percentile(percentiles[profile_id]),
+                "breakdown": breakdown,
+                "why": scoring.explain(breakdown),
+            }
+        )
+    return ranked
 
 
 def compare_uploaded_csv(csv_bytes: bytes, values: dict[str, int]) -> tuple[dict, list[dict]]:
