@@ -10,7 +10,7 @@
 |-------------------|--------------------|--------------------------------------------------------------------------|
 | Jenna Hunte       | @jehunte           | Break Through Tech Coach                                                 |
 | Shaimaa Al-Zaman  | @salzaman          |                                                                          |
-| Zora Chen         | @zoraaaa03         |                                                                          |
+| Zora Chen         | @zoraaaa03         | Integrated NSCG and O\*NET data and conducted O\*NET EDA. Trained and tuned XGBoost, Logistic Regression, and TabM. Tuned the hyperparameters of teammates’ Random Forest and KNN models and compared all five models across four feature sets using occupation-grouped cross-validation. |
 | Bhawna Teerth     | @bhawna-alt        |                                                                          |
 | Harshitha Sudhakar| @harshitha-sudhakar|                                                                          |
 | Alice Peng        | @Yuze279           |                                                                          |
