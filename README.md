@@ -11,7 +11,7 @@
 | Jenna Hunte       | @jehunte           | Break Through Tech Coach                                                 |
 | Shaimaa Al-Zaman  | @salzaman          |                                                                          |
 | Zora Chen         | @zoraaaa03         | Integrated NSCG and O\*NET data and conducted O\*NET EDA. Trained and tuned XGBoost, Logistic Regression, and TabM. Tuned the hyperparameters of teammates’ Random Forest and KNN models and compared all five models across four feature sets using occupation-grouped cross-validation. |
-| Bhawna Teerth     | @bhawna-alt        |                                                                          |
+| Bhawna Teerth     | @bhawna-alt        | Did exploratory data analysis and researched candidate models to shape the project's data and modeling direction. Worked with a teammate to integrate the NSCG survey data. Built and evaluated the K-Nearest Neighbors model on the final datasets and compared its results against the other models. Created the final presentation slides on the problem statement, data sources, and data integration.                                                                         |
 | Harshitha Sudhakar| @harshitha-sudhakar|                                                                          |
 | Alice Peng        | @Yuze279           |                                                                          |
 | Thu Rein Linn     | @thureinlinn-gif   | NSCG data exploration and cleaning (EDA), final dataset analysis, and baseline model documentation.                                                                         |
