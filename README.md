@@ -15,7 +15,7 @@
 | Harshitha Sudhakar| @harshitha-sudhakar|                                                                          |
 | Alice Peng        | @Yuze279           |                                                                          |
 | Thu Rein Linn     | @thureinlinn-gif   |                                                                          |
-| Karen Hernandez   | @Karen-H72         |                                                                          |
+| Karen Hernandez   | @Karen-H72         | Random Forest model, Front-end development, and UX/UI prototype design.  |
 ---
 
 ## 🎯 **Project Highlights**
