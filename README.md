@@ -14,7 +14,7 @@
 | Bhawna Teerth     | @bhawna-alt        |                                                                          |
 | Harshitha Sudhakar| @harshitha-sudhakar|                                                                          |
 | Alice Peng        | @Yuze279           |                                                                          |
-| Thu Rein Linn     | @thureinlinn-gif   |                                                                          |
+| Thu Rein Linn     | @thureinlinn-gif   | NSCG data exploration and cleaning (EDA), final dataset analysis, and baseline model documentation.                                                                         |
 | Karen Hernandez   | @Karen-H72         | Random Forest model, Front-end development, and UX/UI prototype design.  |
 ---
 
