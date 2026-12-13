@@ -6,14 +6,16 @@
 
 ### 👥 **Team Members**
 
-| Name             | GitHub Handle | Contribution                                                             |
-|------------------|---------------|--------------------------------------------------------------------------|
-| Jenna Hunte      | @jehunte      | Break Through Tech Coach                                                 |
-|                  | @             |                                                                          |
-|                  | @             |                                                                          |
-|                  | @             |                                                                          |
-|                  | @             |                                                                          |
-
+| Name              | GitHub Handle      | Contribution                                                             |
+|-------------------|--------------------|--------------------------------------------------------------------------|
+| Jenna Hunte       | @jehunte           | Break Through Tech Coach                                                 |
+| Shaimaa Al-Zaman  | @salzaman          |                                                                          |
+| Zora Chen         | @zoraaaa03         |                                                                          |
+| Bhawna Teerth     | @bhawna-alt        |                                                                          |
+| Harshitha Sudhakar| @harshitha-sudhakar|                                                                          |
+| Alice Peng        | @Yuze279           |                                                                          |
+| Thu Rein Linn     | @thureinlinn-gif   |                                                                          |
+| Karen Hernandez   | @Karen-H72         |                                                                          |
 ---
 
 ## 🎯 **Project Highlights**
