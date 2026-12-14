@@ -88,22 +88,17 @@ The script runs on the cleaned NSCG 2023 file (`data/college_grads_2023/nscg2023
 
 ## 🧠 **Model Development**
 
-**You might consider describing the following (as applicable):**
-
-* Model(s) used (e.g., CNN with transfer learning, regression models)
-* Feature selection and Hyperparameter tuning strategies
-* Training setup (e.g., % of data for training/validation, evaluation metric, baseline performance)
+We started with a baseline that used only background factors (age, education, field, sector, and so on), so we had a fair point of comparison. Then we added person-job fit features: each person's work values, the O*NET profile of their job, and the gaps between the two. Each team member owned a model: Logistic Regression, K-Nearest Neighbors, Random Forest, XGBoost/Gradient Boosting, and TabM, a deep learning model for tabular data. We tuned hyperparameters and compared every model across four feature sets, using occupation-grouped cross-validation so that a model is never tested on a job it already saw in training.
 
 
 ---
 
 ## 📈 **Results & Key Findings**
 
-**You might consider describing the following (as applicable):**
-
-* Performance metrics (e.g., Accuracy, F1 score, RMSE)
-* How your model performed
-* Insights from evaluating model fairness
+Our best models reached a ROC AUC of about 0.70, compared with about 0.65 for the background-only baseline.
+Personal work values were the biggest boost. Knowing what people care about at work improved every model.
+O*NET job descriptions alone added little on top of that, which suggests that what a person values matters more than the job label.
+Overall, the results support swytch's idea that values-based matching is a real signal for job satisfaction.
 
 **Potential visualizations to include:**
 
@@ -113,29 +108,32 @@ The script runs on the cleaned NSCG 2023 file (`data/college_grads_2023/nscg2023
 
 ## 🚀 **Next Steps**
 
-**You might consider addressing the following (as applicable):**
-
-* What are some of the limitations of your model?
-* What would you do differently with more time/resources?
-* What additional datasets or techniques would you explore?
+Limitations: the data only covers U.S. college graduates, satisfaction is self-reported, and the survey captures a single point in time, so we can't show cause and effect.
+With more time, we would test the models on a broader workforce (for example, the General Social Survey), track people over time, and build richer fit features from O*NET.
+We would also run a fuller fairness check across demographic groups.
 
 ---
 
 ## 📝 **License**
 
-Specify how your project can be used by others. Choose an appropriate license and link it here (e.g., MIT, Apache 2.0). Make sure your Challenge Advisor approves of the selected license type. 
-
-**Example:**
 This project is licensed under the MIT License.
+
 
 ---
 
 ## 📄 **References** (Optional but encouraged)
 
-Cite relevant papers, articles, or resources that supported your project.
+National Center for Science and Engineering Statistics, National Survey of College Graduates (NSCG) 2023.
+O*NET Resource Center, O*NET 30.2 Database, U.S. Department of Labor.
+Gorishniy et al., TabM: Advancing Tabular Deep Learning with Parameter-Efficient Ensembling (2024).
 
 ---
 
 ## 🙏 **Acknowledgements** (Optional but encouraged)
 
-Thank your Challenge Advisor, host company representatives, TA, and others who supported your project.
+We thank our Challenge Advisor, James Thompson, and the swytch team for the project and their guidance, our AI Studio Coach, Jenna Hunte, for her support all semester, and the Break Through Tech AI Program for making this experience possible.
+
+Three things to fix or check:
+
+The intro mentions the General Social Survey and a Keras network, but your team used NSCG and TabM, so it should be updated to match.
+Your Project Highlights credit gradient boosting with 0.7, while my notes have TabM as the team's top model. Confirm which one is right.
