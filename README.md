@@ -19,8 +19,6 @@
 
 ## 🎯 **Project Highlights**
 
-**Example:**
-
 - Developed a machine learning model using gradient boosting to address job dissatisfaction due to value mismatching.
 - Achieved 0.7 ROC-AUC, demonstrating job satisfaction prediction ability for swytch.
 - Generated actionable insights to inform business decisions at swytch.
