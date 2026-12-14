@@ -13,7 +13,7 @@
 | Bhawna Teerth     | @bhawna-alt        | Did exploratory data analysis and researched candidate models to shape the project's data and modeling direction. Worked with a teammate to integrate the NSCG survey data. Built and evaluated the K-Nearest Neighbors model on the final datasets and compared its results against the other models. Created the final presentation slides on the problem statement, data sources, and data integration.                                                                         |
 | Harshitha Sudhakar| @harshitha-sudhakar| Conducted an exploratory data analysis on the American Job Quality Study dataset. Researched potential modeling approaches. Helped identify relevant features from the O*NET dataset to guide feature selection and model development. |
 | Alice Peng        | @Yuze279           |                                                                          |
-| Thu Rein Linn     | @thureinlinn-gif   | NSCG data exploration and cleaning (EDA), final dataset analysis, and baseline model documentation.                                                                         |
+| Thu Rein Linn     | @thureinlinn-gif   | Cleaned and explored the NSCG 2023 survey data (EDA), analyzed the final integrated dataset of 74,016 people for class balance, demographics, and missing values, and documented the baseline models and their results.                                                                       |
 | Karen Hernandez   | @Karen-H72         | Random Forest model, Front-end development, and UX/UI prototype design.  |
 ---
 
