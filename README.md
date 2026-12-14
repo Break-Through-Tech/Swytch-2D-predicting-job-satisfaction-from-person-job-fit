@@ -14,7 +14,7 @@
 | Harshitha Sudhakar| @harshitha-sudhakar| Conducted an exploratory data analysis on the American Job Quality Study dataset. Researched potential modeling approaches. Helped identify relevant features from the O*NET dataset to guide feature selection and model development. |
 | Alice Peng        | @Yuze279           |                                                                          |
 | Thu Rein Linn     | @thureinlinn-gif   | Cleaned and explored the NSCG 2023 survey data (EDA), analyzed the final integrated dataset of 74,016 people for class balance, demographics, and missing values, and documented the baseline models and their results.                                                                       |
-| Karen Hernandez   | @Karen-H72         | Built and evaluated a Random Forest model with limited features. Contributed to the Front-end development and completed the design of our UX/UI prototype.  |
+| Karen Hernandez   | @Karen-H72         | Built and evaluated a random forest model with limited features. Contributed to the front-end development of our app and completed the design of our UX/UI prototype.  |
 ---
 
 ## 🎯 **Project Highlights**
