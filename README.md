@@ -80,9 +80,6 @@ This matters because unhappy workers are more likely to quit, burn out, or disen
 * We did not use satisfaction with pay, benefits, and other job aspects as model inputs, because they are too close to what we are predicting.
 * The data covers U.S. college graduates only.
 
-**Potential visualizations to include:**
-
-* Plots, charts, heatmaps, feature visualizations, sample dataset images
 
 ## 🧪 Baseline Model Evaluation
 
