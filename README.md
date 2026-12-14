@@ -1,6 +1,5 @@
 # Predicting Job Satisfaction from Person-Job Fit
-
-> 💡In this project, you will use national survey data on job satisfaction (e.g., the General Social Survey) together with the O*NET database of what occupations involve, and machine learning methods (feature engineering, logistic regression, tree-based models, k-nearest neighbors, and a Keras neural network), to predict whether someone is satisfied at work based on how well their personal work values match what their job actually offers. This tests a core idea behind SWYTCH: that matching people on what they value, not just on job titles, leads to better outcomes.
+> 💡 This project uses the 2023 National Survey of College Graduates (NSCG), the O\*NET occupation database, and five machine learning models (logistic regression, k-nearest neighbors, random forest, XGBoost, and TabM) to predict whether someone is satisfied at work. It tests a core idea behind swytch: that matching people on what they value, not just on job titles, leads to better outcomes.
 
 ---
 
