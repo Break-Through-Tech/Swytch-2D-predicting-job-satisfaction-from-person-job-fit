@@ -148,7 +148,4 @@ Gorishniy et al., TabM: Advancing Tabular Deep Learning with Parameter-Efficient
 
 We thank our Challenge Advisor, James Thompson, and the swytch team for the project and their guidance, our AI Studio Coach, Jenna Hunte, for her support all semester, and the Break Through Tech AI Program for making this experience possible.
 
-Three things to fix or check:
 
-The intro mentions the General Social Survey and a Keras network, but your team used NSCG and TabM, so it should be updated to match.
-Your Project Highlights credit gradient boosting with 0.7, while my notes have TabM as the team's top model. Confirm which one is right.
