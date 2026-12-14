@@ -53,12 +53,32 @@ This matters because unhappy workers are more likely to quit, burn out, or disen
 
 ## 📊 **Data Exploration**
 
-**You might consider describing the following (as applicable):**
+**Datasets**
 
-* The dataset(s) used: origin, format, size, type of data
-* Data exploration and preprocessing approaches
-* Insights from your Exploratory Data Analysis (EDA)
-* Challenges and assumptions when working with the dataset(s)
+| Dataset | What it gives us | Size |
+|---|---|---|
+| National Survey of College Graduates (NSCG) 2023 | Each person's job satisfaction, personal work values, and background | 94,606 people |
+| O*NET 30.2 | Six work value scores for each occupation | 123 occupation profiles used |
+
+**Preparing the data**
+
+* Kept employed people who answered the job satisfaction question: 79,800 people.
+* Matched each person's occupation to O*NET. The final dataset has **74,016 people and 63 columns**.
+* Left out 5,784 people (7.2%), mostly because O*NET has no work value scores for their occupation.
+
+**What we found**
+
+* Only **9.9%** of people are not satisfied with their job, so we use ROC AUC instead of accuracy.
+* People whose job is unrelated to their degree are dissatisfied more than twice as often (17.7% vs. 7.7% for closely related jobs).
+* Dissatisfied people are younger (median age 36 vs. 40) and earn less (median salary $72,000 vs. $93,500).
+* Women are slightly more often dissatisfied than men (10.6% vs. 9.4%).
+
+**Challenges and assumptions**
+
+* O*NET scores describe an occupation, not a person's specific job.
+* About 70% of the people left out are software developers, so our results may not apply to them.
+* We did not use satisfaction with pay, benefits, and other job aspects as model inputs, because they are too close to what we are predicting.
+* The data covers U.S. college graduates only.
 
 **Potential visualizations to include:**
 
