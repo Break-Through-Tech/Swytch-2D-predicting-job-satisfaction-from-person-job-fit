@@ -45,11 +45,9 @@ Notebooks and Dataset:
 
 ## 🏗️ **Project Overview**
 
-**Describe:**
+This project was part of the Break Through Tech AI Program's AI Studio, where student teams work on real problems from host companies. Our host company, swytch, helps people find work that fits who they are. Swytch's core idea is that matching people on what they value, not just on their job titles, leads to happier careers. We tested that idea with data: can we predict whether someone is satisfied at work from how well their personal work values match what their job actually offers?
 
-- How this project is connected to the Break Through Tech AI Program
-- Your AI Studio host company and the project objective and scope
-- The real-world significance of the problem and the potential impact of your work
+This matters because unhappy workers are more likely to quit, burn out, or disengage. If fit-based matching really predicts satisfaction, it gives swytch evidence for its approach and a starting point for better job recommendations.
 
 ---
 
