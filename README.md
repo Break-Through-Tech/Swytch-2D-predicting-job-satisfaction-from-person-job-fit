@@ -9,7 +9,7 @@
 | Name              | GitHub Handle      | Contribution                                                             |
 |-------------------|--------------------|--------------------------------------------------------------------------|
 | Jenna Hunte       | @jehunte           | Break Through Tech Coach                                                 |
-| Shaimaa Al-Zaman  | @salzaman          |                                                                          |
+| Shaimaa Al-Zaman  | @salzaman          | Back-end development in Python using FastAPI and Streamlit, training and feature engineering for logistic regression model.                                                                           |
 | Zora Chen         | @zoraaaa03         | Integrated NSCG and O\*NET data and conducted O\*NET EDA. Trained and tuned XGBoost, Logistic Regression, and TabM. Tuned the hyperparameters of teammates’ Random Forest and KNN models and compared all five models across four feature sets using occupation-grouped cross-validation. |
 | Bhawna Teerth     | @bhawna-alt        | Did exploratory data analysis and researched candidate models to shape the project's data and modeling direction. Worked with a teammate to integrate the NSCG survey data. Built and evaluated the K-Nearest Neighbors model on the final datasets and compared its results against the other models. Created the final presentation slides on the problem statement, data sources, and data integration.                                                                         |
 | Harshitha Sudhakar| @harshitha-sudhakar|                                                                          |
@@ -22,22 +22,24 @@
 
 **Example:**
 
-- Developed a machine learning model using `[model type/technique]` to address `[challenge project task]`.
-- Achieved `[key metric or result]`, demonstrating `[value or impact]` for `[host company]`.
-- Generated actionable insights to inform business decisions at `[host company or stakeholders]`.
-- Implemented `[specific methodology]` to address industry constraints or expectations.
+- Developed a machine learning model using gradient boosting to address job dissatisfaction due to value mismatching.
+- Achieved 0.7 ROC-AUC, demonstrating job satisfaction prediction ability for swytch.
+- Generated actionable insights to inform business decisions at swytch.
 
 ---
 
 ## 👩🏽‍💻 **Setup and Installation**
 
-**Provide step-by-step instructions so someone else can run your code and reproduce your results. Depending on your setup, include:**
+Visit https://swytch2d.onrender.com/ to check out our job satisfaction prediction tool!
 
-* How to clone the repository
-* How to install dependencies
-* How to set up the environment
-* How to access the dataset(s)
-* How to run the notebook or scripts
+App:
+* See requirements.txt to install dependencies for app
+* To run the app locally, download the "app" folder and run this command in terminal: .\.venv\Scripts\python.exe -m streamlit run app.py
+
+Notebooks and Dataset:
+* Inside the notebooks folder, there are separate notebooks for each type of model we experimented with.
+* Final dataset is in notebooks -> possible data integration -> nscg2023_onet30_2_integration63.csv
+* More details on data integration process are included in the notebooks inside the "possible data integration" folder.
 
 ---
 
